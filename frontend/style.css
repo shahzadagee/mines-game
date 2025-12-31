@@ -1,0 +1,51 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 30px;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  grid-gap: 5px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+  background: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.tile.clicked { cursor: not-allowed; transform: scale(0.95); }
+.tile.gold { background: #ffd700; animation: pop 0.3s; }
+.tile.mine { background: #ff4c4c; animation: shake 0.3s; }
+.tile.start-animation { transform: scale(0); animation: popIn 0.3s forwards; }
+.tile:hover { transform: scale(1.1); transition: transform 0.2s; }
+
+@keyframes pop { 0% { transform: scale(0.5); } 100% { transform: scale(1); } }
+@keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+@keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+
+#confetti { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:9999; }
+.confetti-piece { position:absolute; width:10px; height:10px; border-radius:50%; opacity:0.9; animation:fall 3s linear forwards; }
+@keyframes fall { 0%{transform:translateY(0) rotate(0deg);} 100%{transform:translateY(100vh) rotate(360deg); opacity:0;} }
+
+@keyframes sparkle { 0%{transform:scale(1);opacity:1;} 50%{transform:scale(1.5);opacity:0.7;} 100%{transform:scale(1);opacity:0;} }
+.sparkle { position:absolute; width:10px; height:10px; background-color:gold; border-radius:50%; animation:sparkle 0.5s linear forwards; }
+
+#leaderboard { list-style:none; padding:0; max-width:200px; margin:10px auto; text-align:left; }
+#leaderboard li { background:#eee; margin:4px 0; padding:4px 8px; border-radius:4px; }
+
+@media (max-width:600px) {
+  #grid { grid-template-columns: repeat(5,50px); grid-gap:4px; }
+  .tile { width:50px; height:50px; font-size:20px; }
+}

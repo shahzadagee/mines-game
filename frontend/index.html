@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Mines Gold Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Pro Mines Gold Game</h1>
+
+  <p>Balance: <span id="balance">0</span></p>
+  <p>Win Streak: <span id="winStreak">0</span></p>
+  <p>Multiplier: x<span id="multiplier">1</span></p>
+
+  <p>Bet Amount: <input type="number" id="betAmount" value="100" min="1"></p>
+  <p>Mines Count: 
+    <select id="mineCount">
+      <option value="3">3</option>
+      <option value="5" selected>5</option>
+      <option value="7">7</option>
+    </select>
+  </p>
+
+  <button id="startBtn">Start Game</button>
+  <button id="cashoutBtn">Cashout</button>
+  <button id="autoPlayBtn">Auto Play</button>
+
+  <div id="grid"></div>
+  <div id="confetti"></div>
+
+  <h2>Leaderboard</h2>
+  <ul id="leaderboard"></ul>
+
+  <!-- Sounds -->
+  <audio id="goldSound" src="gold.mp3"></audio>
+  <audio id="mineSound" src="mine.mp3"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
